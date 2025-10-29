@@ -1,0 +1,1 @@
+python build_json_summaries.py --dataset syn2 --results-dir ../results

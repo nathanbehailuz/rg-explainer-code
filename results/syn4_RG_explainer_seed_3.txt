@@ -1,0 +1,20 @@
+= = = = = = = = = = = = = = = = = = = = 
+Namespace(dataset='syn4', entropy_coef=0.0, eval_every=1, g_batch_size=128, g_lr=0.01, hidden_size=64, l_lr=0.01, max_size=20, model='GNN', n_epochs=30, n_g_updates=1, n_hop=3, n_l_updates=10, n_rollouts=5, pretrain_g_batch_size=32, pretrain_l_iter=200, pretrain_l_sample_rate=1.0, pretrain_list=10, pretrain_set=25, radius_penalty=0.0, seed=3, sim_reg=1.0, size_reg=0.01, update_l_sample_rate=0.2, with_attr=True)
+##  Starting Time: 2025-10-27 01:22:22
+Loading syn4 dataset
+Traceback (most recent call last):
+  File "run_RG_explainer.py", line 678, in <module>
+    main(args)
+  File "run_RG_explainer.py", line 623, in main
+    runner = Runner(args)
+  File "run_RG_explainer.py", line 74, in __init__
+    self.trained_model, checkpoint = model_selector.model_selector(args.model, args.dataset, pretrained=True, return_checkpoint=True)
+  File "/scratch/nz2212/RG-explainer_release_code/models/model_selector.py", line 178, in model_selector
+    checkpoint = torch.load(path)
+  File "/home/nz2212/.conda/envs/rgpy37/lib/python3.7/site-packages/torch/serialization.py", line 579, in load
+    with _open_file_like(f, 'rb') as opened_file:
+  File "/home/nz2212/.conda/envs/rgpy37/lib/python3.7/site-packages/torch/serialization.py", line 230, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/nz2212/.conda/envs/rgpy37/lib/python3.7/site-packages/torch/serialization.py", line 211, in __init__
+    super(_open_file, self).__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/nz2212/RG-explainer_release_code/models/pretrained/GNN/syn4/best_model'
