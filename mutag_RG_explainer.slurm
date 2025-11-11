@@ -11,7 +11,7 @@
 #SBATCH -c 4
 #SBATCH --mem=24G
 #SBATCH -t 7:00:00
-#SBATCH --array=0-9
+#SBATCH --array=0
 #SBATCH -o slurm_out/mutag_%A_%a.out
 #SBATCH -e slurm_out/mutag_%A_%a.err
 ## =================================================

@@ -102,6 +102,7 @@ echo "[$(date)] Executing: $PYBIN run_RG_explainer.py --dataset $DATASET --seed 
   --n_epochs "${N_EPOCHS}" \
   --size_reg "${SIZE_REG}" \
   --sim_reg "${SIM_REG}" \
+  --model "PG" \
   --radius_penalty "${RADIUS_PENALTY}" \
   > "${RESULT_FILE}" 2>&1
 

@@ -215,7 +215,7 @@ def extract_per_seed(results_dir: str, dataset_name: str, seed: Optional[int] = 
     hyperparameters = {}
     
     # Find all files matching the dataset pattern
-    pattern = f"{dataset_name}_ppo_seed_"
+    pattern = f"{dataset_name}_RG_explainer_seed_"
     if seed is not None:
         pattern += f"{seed}.txt"
     else:
@@ -223,9 +223,9 @@ def extract_per_seed(results_dir: str, dataset_name: str, seed: Optional[int] = 
     
     files = []
     for filename in os.listdir(results_dir):
-        if filename.startswith(f"{dataset_name}_ppo_seed_") and filename.endswith('.txt'):
+        if filename.startswith(f"{dataset_name}_RG_explainer_seed_") and filename.endswith('.txt'):
             if seed is not None:
-                if filename == f"{dataset_name}_ppo_seed_{seed}.txt":
+                if filename == f"{dataset_name}_RG_explainer_seed_{seed}.txt":
                     files.append(filename)
             else:
                 files.append(filename)
@@ -288,8 +288,8 @@ def main():
     args = parser.parse_args()
     
     # Set up paths
-    results_dir = "/scratch/nz2212/capstone/results"
-    output_dir = "/scratch/nz2212/capstone/analysis/jsons"
+    results_dir = "/scratch/nz2212/RG-explainer_release_code/results"
+    output_dir = "/scratch/nz2212/RG-explainer_release_code/analysis/jsons"
     
     # Determine output filename
     seed_str = str(args.seed) if args.seed is not None else "all"
@@ -307,7 +307,7 @@ def main():
     # Extract data based on arguments
     if args.seed is not None and args.epoch is not None:
         # Extract specific seed and epoch
-        file_path = os.path.join(results_dir, f"{args.dataset_name}_ppo_seed_{args.seed}.txt")
+        file_path = os.path.join(results_dir, f"{args.dataset_name}_RG_explainer_seed_{args.seed}.txt")
         epoch_data = extract_per_epoch(file_path, args.epoch)
         hyperparameters = extract_hyperparameters(file_path)
         data = {

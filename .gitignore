@@ -1,3 +1,7 @@
 /pretrained/*.pth
 /slurm_out/*.out
 /slurm_out/*.err
+venv/
+results/
+ckpts/
+analysis/

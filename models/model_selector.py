@@ -173,30 +173,68 @@ def model_selector(paper, dataset, pretrained=True, return_checkpoint=False):
     :returns: torch.nn.module models and optionallly a dict containing it's parameters.
     """
     model = string_to_model(paper, dataset)
+    checkpoint = None
+    
     if pretrained:
         path = get_pretrained_path(paper, dataset)
-        checkpoint = torch.load(path)
         
-        # Map old checkpoint keys to new format
-        mapped_state_dict = map_checkpoint_keys(checkpoint['model_state_dict'])
-        
-        try:
-            model.load_state_dict(mapped_state_dict)
-            print(f"This model obtained: Train Acc: {checkpoint['train_acc']:.4f}, Val Acc: {checkpoint['val_acc']:.4f}, Test Acc: {checkpoint['test_acc']:.4f}.")
-        except RuntimeError as e:
-            print(f"Warning: Could not load pretrained model: {e}")
+        # Check if pretrained model file exists
+        if not os.path.exists(path):
+            print(f"Warning: Pretrained model not found at {path}")
+            print("Using randomly initialized model instead...")
+            print("Note: This model has not been trained and may produce poor results.")
             
-            # Print diagnostic information
-            print("\nDiagnostic Info:")
-            print("Checkpoint keys and shapes:")
-            for key, value in mapped_state_dict.items():
-                print(f"  {key}: {value.shape}")
-            
-            print("\nModel expected keys and shapes:")
-            for key, param in model.state_dict().items():
-                print(f"  {key}: {param.shape}")
-            
-            print("\nContinuing with randomly initialized model...")
+            # Create a dummy checkpoint for compatibility
+            checkpoint = {
+                'model_state_dict': model.state_dict(),
+                'train_acc': 0.0,
+                'val_acc': 0.0,
+                'test_acc': 0.0
+            }
+            print(f"This model is randomly initialized (not trained).")
+        else:
+            try:
+                checkpoint = torch.load(path)
+                
+                # Map old checkpoint keys to new format
+                mapped_state_dict = map_checkpoint_keys(checkpoint['model_state_dict'])
+                
+                try:
+                    model.load_state_dict(mapped_state_dict)
+                    print(f"This model obtained: Train Acc: {checkpoint['train_acc']:.4f}, Val Acc: {checkpoint['val_acc']:.4f}, Test Acc: {checkpoint['test_acc']:.4f}.")
+                except RuntimeError as e:
+                    print(f"Warning: Could not load pretrained model: {e}")
+                    
+                    # Print diagnostic information
+                    print("\nDiagnostic Info:")
+                    print("Checkpoint keys and shapes:")
+                    for key, value in mapped_state_dict.items():
+                        print(f"  {key}: {value.shape}")
+                    
+                    print("\nModel expected keys and shapes:")
+                    for key, param in model.state_dict().items():
+                        print(f"  {key}: {param.shape}")
+                    
+                    print("\nContinuing with randomly initialized model...")
+                    
+                    # Create a dummy checkpoint for compatibility
+                    checkpoint = {
+                        'model_state_dict': model.state_dict(),
+                        'train_acc': 0.0,
+                        'val_acc': 0.0,
+                        'test_acc': 0.0
+                    }
+            except Exception as e:
+                print(f"Error loading checkpoint: {e}")
+                print("Using randomly initialized model instead...")
+                
+                # Create a dummy checkpoint for compatibility
+                checkpoint = {
+                    'model_state_dict': model.state_dict(),
+                    'train_acc': 0.0,
+                    'val_acc': 0.0,
+                    'test_acc': 0.0
+                }
         
         if return_checkpoint:
             return model, checkpoint
